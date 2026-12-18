@@ -408,9 +408,9 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
 /* a missing or broken video shows a quiet line instead of a black box */
 document.querySelectorAll('.vframe video').forEach((v) => {
-  const fail = () => v.closest('.vframe').classList.add('failed');
-  v.addEventListener('error', fail);
-  if (v.readyState === 0 && v.networkState === 3) fail();
+  const box = v.closest('.vframe');
+  v.addEventListener('error', () => box.classList.add('failed'));
+  v.addEventListener('loadeddata', () => box.classList.remove('failed'));
 });
 
 /* hero buttons point at the download section, the real links live there */

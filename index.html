@@ -266,14 +266,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:30px}
         <div class="cap"><span class="ar">على الموبايل</span><span class="en">On the phone</span><span style="color:var(--text3);font-size:.9em">0:44</span></div>
         <div class="vframe vert" data-video="mobile">
           <video src="media/studylock-mobile.mp4" poster="media/studylock-mobile.jpg" controls playsinline preload="metadata"></video>
-          <div class="vsoon"><span class="ar">الفيديو جاي قريب</span><span class="en">The video is on its way</span></div>
         </div>
       </div>
       <div class="vcard">
         <div class="cap"><span class="ar">على الكمبيوتر</span><span class="en">On the desktop</span><span style="color:var(--text3);font-size:.9em">0:41</span></div>
         <div class="vframe" data-video="desktop">
           <video src="media/studylock-desktop.mp4" poster="media/studylock-desktop.jpg" controls playsinline preload="metadata"></video>
-          <div class="vsoon"><span class="ar">الفيديو جاي قريب</span><span class="en">The video is on its way</span></div>
         </div>
       </div>
     </div>
@@ -405,13 +403,6 @@ const io = new IntersectionObserver((es) => {
   for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-/* a missing or broken video shows a quiet line instead of a black box */
-document.querySelectorAll('.vframe video').forEach((v) => {
-  const box = v.closest('.vframe');
-  v.addEventListener('error', () => box.classList.add('failed'));
-  v.addEventListener('loadeddata', () => box.classList.remove('failed'));
-});
 
 /* hero buttons point at the download section, the real links live there */
 document.querySelectorAll('.cta .dl').forEach((a) => {

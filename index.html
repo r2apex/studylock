@@ -3,30 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>StudyLock — مكان هادي للمذاكرة</title>
-<meta name="description" content="StudyLock: تطبيق مذاكرة بيقفل عليك الدنيا ويسيبك انت وملفاتك. تحميل نسخة الأندرويد ونسخة ويندوز." />
-<meta name="theme-color" content="#0c1310" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2337675a'/%3E%3Cpath d='M12 5l6 2v6c0 3.5-2.6 5.6-6 6.8C8.6 18.6 6 16.5 6 13V7z' fill='%23fff'/%3E%3C/svg%3E" />
+<title>StudyLock — سيبك من كل حاجة، هتذاكر غصب عنك</title>
+<meta name="description" content="StudyLock تطبيق مذاكرة: جلسة بتايمر، مكتبتك جوه التطبيق، وأدوات على الملف. تحميل نسخة الأندرويد ونسخة ويندوز." />
+<meta name="theme-color" content="#f7f4ec" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232f6b58'/%3E%3Cpath d='M12 5l6 2v6c0 3.5-2.6 5.6-6 6.8C8.6 18.6 6 16.5 6 13V7z' fill='%23fff'/%3E%3C/svg%3E" />
 <style>
 :root{
-  --bg:#0b1210; --bg2:#0f1a16; --surface:#12201b; --line:#1f332c;
-  --text:#eef4f1; --text2:#a7b8b1; --text3:#7b8d86;
-  --accent:#58b394; --accent2:#7fd0b2; --accent-ink:#06110d;
-  --danger:#e08f7a;
+  --bg:#f8f5ee; --bg2:#f1ece1; --surface:#fffdf8; --surface2:#f4efe4;
+  --line:#e4ddcd; --line2:#d3cab6;
+  --ink:#1b2721; --ink2:#4d5b54; --ink3:#7d8a83;
+  --accent:#2f6b58; --accent2:#3f8a70; --accent-soft:#e3efe9; --accent-ink:#ffffff;
   --r:18px; --r-lg:26px;
   --sans:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",Tahoma,sans-serif;
   --mono:"Cascadia Mono",Consolas,ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{
-  background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.6;
-  -webkit-font-smoothing:antialiased; overflow-x:hidden;
-}
+body{background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden}
 body::before{
-  content:""; position:fixed; inset:-20% -10% auto -10%; height:70vh; z-index:0; pointer-events:none;
-  background:radial-gradient(60% 60% at 50% 0%, rgba(88,179,148,.22), transparent 70%);
-  filter:blur(10px);
+  content:""; position:fixed; inset:-30% -20% auto -20%; height:80vh; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(45% 45% at 22% 10%, rgba(63,138,112,.20), transparent 70%),
+    radial-gradient(40% 40% at 82% 0%, rgba(214,176,110,.20), transparent 70%);
+  filter:blur(6px);
 }
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1120px,calc(100% - 40px)); margin-inline:auto; position:relative; z-index:1}
@@ -36,117 +35,109 @@ html[data-lang="en"] .en{display:revert}
 html[data-lang="en"]{direction:ltr}
 
 /* nav */
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
-.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:-.02em}
-.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(155deg,var(--accent),#2f6b57);color:var(--accent-ink);
-  box-shadow:0 8px 24px rgba(88,179,148,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.02em;font-size:1.06em}
+.mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(155deg,var(--accent2),var(--accent));color:#fff;
+  box-shadow:0 10px 24px rgba(47,107,88,.28)}
 .nav-r{display:flex;align-items:center;gap:8px}
-.ghost{background:none;border:1px solid var(--line);color:var(--text2);border-radius:999px;
-  padding:8px 14px;font:inherit;font-size:.85em;cursor:pointer;transition:.18s}
-.ghost:hover{color:var(--text);border-color:#2c4a40}
+.ghost{background:rgba(255,255,255,.6);border:1px solid var(--line2);color:var(--ink2);border-radius:999px;
+  padding:9px 16px;font:inherit;font-size:.85em;cursor:pointer;transition:.18s}
+.ghost:hover{color:var(--ink);border-color:var(--accent);background:#fff}
 
 /* hero */
-.hero{padding:52px 0 26px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
-@media (max-width:880px){.hero{grid-template-columns:1fr;gap:26px;padding-top:26px}}
-.eyebrow{font-size:.76em;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
-h1{font-size:clamp(2.1em,5vw,3.5em);line-height:1.08;letter-spacing:-.035em;margin:14px 0 0}
-h1 .thin{color:var(--text2);font-weight:400}
-.lede{color:var(--text2);font-size:1.06em;margin:16px 0 0;max-width:46ch}
+.hero{padding:44px 0 20px;display:grid;grid-template-columns:1.12fr .88fr;gap:46px;align-items:center}
+@media (max-width:880px){.hero{grid-template-columns:1fr;gap:30px;padding-top:20px}
+  .cta{flex-direction:column}
+  .cta .dl{width:100%}
+  h1{font-size:clamp(2em,8vw,2.8em)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76em;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(2.2em,5.2vw,3.7em);line-height:1.06;letter-spacing:-.035em;margin:16px 0 0;font-weight:800}
+h1 .soft{color:var(--ink3);font-weight:500;display:block;font-size:.52em;letter-spacing:-.01em;margin-top:10px}
+.lede{color:var(--ink2);font-size:1.05em;margin:18px 0 0;max-width:46ch}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.dl{display:flex;align-items:center;gap:12px;padding:13px 20px;border-radius:16px;min-width:200px;
-  border:1px solid var(--line);background:var(--surface);transition:transform .18s,border-color .18s,box-shadow .18s}
-.dl:hover{transform:translateY(-2px);border-color:#2f5548;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.dl.primary{background:linear-gradient(150deg,var(--accent),#3d8a71);color:var(--accent-ink);border-color:transparent;
-  box-shadow:0 14px 34px rgba(88,179,148,.28)}
+.dl{display:flex;align-items:center;gap:12px;padding:14px 20px;border-radius:16px;min-width:196px;
+  border:1px solid var(--line2);background:var(--surface);transition:transform .18s,border-color .18s,box-shadow .18s}
+.dl:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 14px 30px rgba(29,42,36,.10)}
+.dl.primary{background:linear-gradient(150deg,var(--accent2),var(--accent));color:#fff;border-color:transparent;
+  box-shadow:0 16px 34px rgba(47,107,88,.26)}
 .dl .t{display:flex;flex-direction:column;line-height:1.25}
-.dl .t b{font-size:.98em}
-.dl .t small{font-size:.74em;opacity:.75}
+.dl .t b{font-size:.97em}
+.dl .t small{font-size:.74em;opacity:.72}
 .dl svg{flex:none}
-.hint{color:var(--text3);font-size:.8em;margin-top:14px}
-.watch{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--text2);font-size:.9em;border:0;background:none;cursor:pointer;padding:0}
+.hint{color:var(--ink3);font-size:.8em;margin-top:14px}
+.watch{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--ink2);font-size:.9em;border:0;background:none;cursor:pointer;padding:0}
 .watch:hover{color:var(--accent)}
 
 /* phone mock */
 .mock{position:relative;display:grid;place-items:center}
-.phone{width:290px;aspect-ratio:9/19;border-radius:38px;background:#0a0f0d;border:1px solid #21362e;
-  padding:9px;box-shadow:0 40px 90px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.04);
+.phone{width:296px;aspect-ratio:9/19;border-radius:40px;background:#101a16;border:1px solid #2a3d35;
+  padding:9px;box-shadow:0 40px 80px rgba(27,39,33,.28), inset 0 0 0 1px rgba(255,255,255,.06);
   transform:rotate(-3deg); transition:transform .4s}
 .phone:hover{transform:rotate(0)}
-.phone .screen{height:100%;border-radius:30px;overflow:hidden;background:#101a16;position:relative}
-.sbar{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border-bottom:1px solid #1c2f28;font-size:.62em;color:var(--text2)}
-.sbar .lock{display:flex;align-items:center;gap:5px;color:var(--accent)}
-.sbar .tm{font-family:var(--mono);font-weight:700;color:var(--text);font-size:1.5em}
-.doc{margin:12px;padding:14px;border-radius:14px;background:#16241f;border:1px solid #21362e}
-.doc .l{height:7px;border-radius:4px;background:#2b463c;margin:7px 0}
-.doc .l.s{width:60%}
-.hl{background:rgba(242,193,78,.35);border-radius:3px}
-.tools{position:absolute;inset-inline:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:12px;
-  background:linear-gradient(transparent,#0e1815 40%)}
-.tools i{width:26px;height:26px;border-radius:8px;background:#1d2f28;border:1px solid #274238;display:block}
+.phone .screen{height:100%;border-radius:32px;overflow:hidden;background:#e9e4d8;position:relative;display:flex;flex-direction:column}
+.sbar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#fff;border-bottom:1px solid #eae3d5}
+.sbar .l{display:flex;align-items:center;gap:7px;font-size:.72em;font-weight:700;color:var(--accent)}
+.sbar .l .lk{width:20px;height:20px;border-radius:7px;background:var(--accent-soft);display:grid;place-items:center}
+.sbar .tm{font-family:var(--mono);font-weight:700;font-size:1.15em;color:#1b2721}
+.focus-line{display:flex;align-items:center;gap:6px;padding:8px 14px;font-size:.66em;color:#2f6b58;background:#f2f8f5;border-bottom:1px solid #e6efe9}
+.page{margin:12px 10px 0;padding:16px 14px;border-radius:8px;background:#fff;box-shadow:0 2px 10px rgba(27,39,33,.10);flex:1}
+.page .ttl{height:9px;width:70%;border-radius:4px;background:#cfc7b4;margin-bottom:12px}
+.doc .l{height:6px;border-radius:3px;background:#ded7c6;margin:9px 0}
+.doc .l.s{width:58%}
+.hl{background:rgba(232,184,66,.55)}
+.tools{margin-top:auto;display:flex;gap:7px;justify-content:center;padding:10px 8px;background:#fffdf8;border-top:1px solid #e4ddcd}
+.tools i{width:24px;height:24px;border-radius:7px;background:#f1ece1;border:1px solid #e4ddcd;display:block}
+.tools i.c1{background:#f2c14e}.tools i.c2{background:#8fd18a}.tools i.c3{background:#7fb2e5}.tools i.c4{background:#e08fa8}
+.tools i.on{background:var(--accent-soft);border-color:#bcdccd}
 
 /* sections */
-section{padding:56px 0}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px;flex-wrap:wrap}
-h2{font-size:clamp(1.5em,2.6vw,2em);letter-spacing:-.03em;margin:0}
-.sub{color:var(--text2);margin:8px 0 0;max-width:56ch}
+section{padding:54px 0}
+.sec-head{margin-bottom:24px}
+h2{font-size:clamp(1.5em,2.7vw,2.05em);letter-spacing:-.03em;margin:0;font-weight:750}
+.sub{color:var(--ink2);margin:8px 0 0;max-width:58ch}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media (max-width:860px){.grid3{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.card h3{margin:12px 0 6px;font-size:1em}
-.card p{margin:0;color:var(--text2);font-size:.9em}
-.ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#17302a;color:var(--accent)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:980px){.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;
+  box-shadow:0 1px 2px rgba(27,39,33,.04),0 10px 24px rgba(27,39,33,.045)}
+.card h3{margin:12px 0 6px;font-size:1em;font-weight:700}
+.card p{margin:0;color:var(--ink2);font-size:.9em}
+.ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
 
 /* videos */
 .videos{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 @media (max-width:860px){.videos{grid-template-columns:1fr}}
-.vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;overflow:hidden}
-.vcard .cap{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 12px;font-size:.86em;color:var(--text2)}
-.vframe{background:#060a08;border-radius:16px;overflow:hidden;position:relative}
-.vframe video{display:block;width:100%;height:auto;background:#060a08}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;
+  box-shadow:0 12px 30px rgba(27,39,33,.06)}
+.vcard .cap{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 12px;font-size:.86em;color:var(--ink2)}
+.vframe{background:#0d1512;border-radius:16px;overflow:hidden}
+.vframe video{display:block;width:100%;height:auto;background:#0d1512}
 .vframe.vert{max-width:340px;margin-inline:auto}
-.vframe.vert video{max-height:620px;margin-inline:auto}
-.vsoon{display:none;place-items:center;gap:8px;aspect-ratio:16/9;color:var(--text3);font-size:.84em;text-align:center;padding:20px}
-.vframe.vert .vsoon{aspect-ratio:9/16}
-.vframe.failed video{display:none}
-.vframe.failed .vsoon{display:grid}
-.vplaceholder{display:grid;place-items:center;gap:10px;aspect-ratio:16/9;color:var(--text3);font-size:.85em;text-align:center;padding:24px}
-.vplaceholder.vert{aspect-ratio:9/19}
-
-/* themes strip */
-.themes{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
-@media (max-width:720px){.themes{grid-template-columns:repeat(4,1fr)}}
-.sw{aspect-ratio:1.4;border-radius:12px;border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
-.sw i{position:absolute;inset-inline-start:8px;bottom:8px;width:22px;height:8px;border-radius:4px}
-.sw span{position:absolute;inset-inline-end:8px;top:8px;width:8px;height:8px;border-radius:50%}
+.vframe.vert video{max-height:600px;margin-inline:auto}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.step .n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.8em}
+.step .n{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:800;font-size:.8em}
 .step b{display:block;margin:12px 0 4px;font-size:.95em}
-.step p{margin:0;color:var(--text2);font-size:.85em}
-
-/* limits */
-.limits{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:760px){.limits{grid-template-columns:1fr}}
-.limits .card{border-color:#2a3f37}
-.limits h3{display:flex;align-items:center;gap:8px}
-.limits ul{margin:8px 0 0;padding-inline-start:18px;color:var(--text2);font-size:.88em}
-.limits li{margin:6px 0}
+.step p{margin:0;color:var(--ink2);font-size:.85em}
 
 /* downloads */
 .dlrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:760px){.dlrow{grid-template-columns:1fr}}
-.dlbox{background:linear-gradient(160deg,#132a23,#0f1c18);border:1px solid #24463a;border-radius:var(--r-lg);padding:26px}
+.dlbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;
+  box-shadow:0 16px 40px rgba(27,39,33,.06)}
 .dlbox .top{display:flex;align-items:center;gap:12px}
 .dlbox h3{margin:0;font-size:1.1em}
-.dlbox p{color:var(--text2);font-size:.88em;margin:10px 0 18px}
-.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--text3);font-size:.78em;margin-top:12px}
-footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:30px}
-.frow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--text3);font-size:.84em}
-.r2{font-family:var(--mono);font-weight:800;letter-spacing:.34em;color:var(--text3);opacity:.8;text-transform:uppercase;font-size:.8em}
+.dlbox p{color:var(--ink2);font-size:.88em;margin:10px 0 18px}
+.dlbox .dl{width:100%;justify-content:space-between}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--ink3);font-size:.78em;margin-top:12px}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:20px}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--ink3);font-size:.84em}
+.r2{font-family:var(--mono);font-weight:800;letter-spacing:.34em;color:var(--ink3);opacity:.75;text-transform:uppercase;font-size:.8em}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 </style>
@@ -157,27 +148,26 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:30px}
   <header class="nav">
     <div class="brand">
       <span class="mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
       </span>
       <span>StudyLock</span>
     </div>
     <div class="nav-r">
       <button class="ghost" id="langBtn" type="button">English</button>
-      <a class="ghost" href="#download" style="border-color:#2f5548;color:var(--accent)"><span class="ar">تحميل</span><span class="en">Download</span></a>
+      <a class="ghost" href="#download" style="border-color:var(--accent);color:var(--accent)"><span class="ar">تحميل</span><span class="en">Download</span></a>
     </div>
   </header>
 
-  <section class="hero" style="padding-top:26px">
+  <section class="hero" style="padding-top:22px">
     <div>
-      <div class="eyebrow ar">تطبيق مذاكرة</div>
-      <div class="eyebrow en">A study app</div>
+      <div class="eyebrow"><span class="ar">تطبيق مذاكرة</span><span class="en">A study app</span></div>
       <h1>
-        <span class="ar">سيبك من كل حاجة.<br /><span class="thin">قعدة مذاكرة، وبس.</span></span>
-        <span class="en">Nothing else in the way.<br /><span class="thin">Just you and the work.</span></span>
+        <span class="ar">سيبك من كل حاجة،<br />هتذاكر غصب عنك.<span class="soft">جلسة، وملفاتك، وعدّاد. ومفيش حاجة تانية.</span></span>
+        <span class="en">Forget everything else.<br />You are studying, like it or not.<span class="soft">A session, your files, a timer. Nothing else.</span></span>
       </h1>
       <p class="lede">
-        <span class="ar">StudyLock بيفتح جلسة، بيقفل عليك الدنيا، وبيسيبك انت وملفاتك. مؤقّت، مكتبة، أدوات مذاكرة، وسمات بتتغير على مزاجك.</span>
-        <span class="en">StudyLock starts a session, keeps everything else out, and leaves you with your files. A timer, a library, study tools, and themes you can change.</span>
+        <span class="ar">StudyLock بيفتح جلسة ويفضل قدامك، ويسيبك انت وملفاتك. مكتبة، أدوات على الملف، وسمات بتريّح عينك.</span>
+        <span class="en">StudyLock opens a session and stays in front of you, leaving you with your files. A library, tools on the page, and themes that rest your eyes.</span>
       </p>
       <div class="cta">
         <a class="dl primary" href="#download">
@@ -193,31 +183,35 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:30px}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke="none"/></svg>
         <span class="ar">شوف الشرح في دقيقة</span><span class="en">Watch the one-minute explainer</span>
       </button>
-      <p class="hint"><span class="ar">الملفات بتتخزن على جهازك بس. مفيش حساب ومفيش سيرفر.</span><span class="en">Your files stay on your device. No account, no server.</span></p>
+      <p class="hint"><span class="ar">ملفاتك بتتخزن على جهازك. مفيش حساب ومفيش سيرفر.</span><span class="en">Your files stay on your device. No account, no server.</span></p>
     </div>
 
     <div class="mock">
       <div class="phone">
         <div class="screen">
           <div class="sbar">
-            <span class="lock"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+            <span class="l"><span class="lk"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="ar">جلسة</span><span class="en">Session</span></span>
             <span class="tm">24:18</span>
-            <span>⋯</span>
           </div>
-          <div class="doc">
-            <div class="l" style="width:80%"></div>
-            <div class="l hl" style="width:66%"></div>
-            <div class="l s"></div>
-            <div class="l" style="width:72%"></div>
-            <div class="l hl" style="width:48%"></div>
-            <div class="l s"></div>
-            <div class="l" style="width:58%"></div>
+          <div class="focus-line">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+            <span class="ar">انت مركز في السيشن</span><span class="en">You are in the session</span>
           </div>
-          <div class="doc" style="margin-top:0">
-            <div class="l" style="width:64%"></div>
-            <div class="l s"></div>
+          <div class="page">
+            <div class="ttl"></div>
+            <div class="doc">
+              <div class="l" style="width:88%"></div>
+              <div class="l hl" style="width:72%"></div>
+              <div class="l" style="width:80%"></div>
+              <div class="l s"></div>
+              <div class="l" style="width:84%"></div>
+              <div class="l hl" style="width:52%"></div>
+              <div class="l" style="width:76%"></div>
+              <div class="l s"></div>
+              <div class="l" style="width:66%"></div>
+            </div>
           </div>
-          <div class="tools"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="tools"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><i></i><i class="on"></i></div>
         </div>
       </div>
     </div>
@@ -225,15 +219,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:30px}
 
   <section id="what">
     <div class="sec-head">
-      <div>
-        <h2><span class="ar">بيعمل إيه بالظبط</span><span class="en">What it actually does</span></h2>
-        <p class="sub"><span class="ar">أربع حاجات، وكل واحدة معمولة عشان تقعد وتشتغل.</span><span class="en">Four things, each one built to keep you sitting and working.</span></p>
-      </div>
+      <h2><span class="ar">بيعمل إيه بالظبط</span><span class="en">What it actually does</span></h2>
+      <p class="sub"><span class="ar">أربع حاجات، وكل واحدة معمولة عشان تقعد وتشتغل.</span><span class="en">Four things, each one built to keep you sitting and working.</span></p>
     </div>
-    <div class="grid3">
+    <div class="grid4">
       <div class="card reveal">
         <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
-        <h3><span class="ar">جلسة بعدّاد</span><span class="en">A session with a timer</span></h3>
+        <h3><span class="ar">جلسة بتايمر</span><span class="en">A timed session</span></h3>
         <p><span class="ar">تختار الوقت، والعدّاد بيمشي. مفيش زرار جوه التطبيق يوقفه أو يخلصه بدري.</span><span class="en">Pick the time and the countdown runs. Nothing inside the app pauses it or ends it early.</span></p>
       </div>
       <div class="card reveal">
@@ -248,50 +240,36 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:30px}
       </div>
       <div class="card reveal">
         <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
-        <h3><span class="ar">٢٨ سمة</span><span class="en">28 themes</span></h3>
-        <p><span class="ar">من فاتح لداكن لأموليد، وألوان بتتغير فعلاً من زرار واحد في أي وقت.</span><span class="en">Light, dark, AMOLED. Real colour changes from one button, at any moment.</span></p>
+        <h3><span class="ar">سمات تريّح عينك</span><span class="en">Themes that rest your eyes</span></h3>
+        <p><span class="ar">فاتح، داكن، أموليد. تغيّر اللون كله من زرار واحد، في أي وقت.</span><span class="en">Light, dark, AMOLED. Change the whole palette from one button, at any time.</span></p>
       </div>
     </div>
   </section>
 
   <section id="videos">
     <div class="sec-head">
-      <div>
-        <h2><span class="ar">شوفه وهو شغال</span><span class="en">See it running</span></h2>
-        <p class="sub"><span class="ar">فيديو قصير للموبايل وواحد للكمبيوتر.</span><span class="en">A short one for the phone, and one for the desktop.</span></p>
-      </div>
+      <h2><span class="ar">شوفه وهو شغال</span><span class="en">See it running</span></h2>
+      <p class="sub"><span class="ar">فيديو قصير للموبايل وواحد للكمبيوتر.</span><span class="en">A short one for the phone, and one for the desktop.</span></p>
     </div>
     <div class="videos">
       <div class="vcard">
-        <div class="cap"><span class="ar">على الموبايل</span><span class="en">On the phone</span><span style="color:var(--text3);font-size:.9em">0:44</span></div>
-        <div class="vframe vert" data-video="mobile">
+        <div class="cap"><span class="ar">على الموبايل</span><span class="en">On the phone</span><span style="color:var(--ink3);font-size:.9em">0:45</span></div>
+        <div class="vframe vert">
           <video src="media/studylock-mobile.mp4" poster="media/studylock-mobile.jpg" controls playsinline preload="metadata"></video>
         </div>
       </div>
       <div class="vcard">
-        <div class="cap"><span class="ar">على الكمبيوتر</span><span class="en">On the desktop</span><span style="color:var(--text3);font-size:.9em">0:41</span></div>
-        <div class="vframe" data-video="desktop">
+        <div class="cap"><span class="ar">على الكمبيوتر</span><span class="en">On the desktop</span><span style="color:var(--ink3);font-size:.9em">0:45</span></div>
+        <div class="vframe">
           <video src="media/studylock-desktop.mp4" poster="media/studylock-desktop.jpg" controls playsinline preload="metadata"></video>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="themes">
-    <div class="sec-head">
-      <div>
-        <h2><span class="ar">الألوان مش تفصيلة</span><span class="en">Colour is not a detail</span></h2>
-        <p class="sub"><span class="ar">كل سمة بتغيّر الخلفية والنص والأزرار والحدود مع بعض.</span><span class="en">Every theme changes the background, text, buttons and borders together.</span></p>
-      </div>
-    </div>
-    <div class="themes" id="themeStrip"></div>
-  </section>
-
   <section id="how">
     <div class="sec-head">
-      <div>
-        <h2><span class="ar">الجلسة بتمشي إزاي</span><span class="en">How a session goes</span></h2>
-      </div>
+      <h2><span class="ar">الجلسة بتمشي إزاي</span><span class="en">How a session goes</span></h2>
     </div>
     <div class="steps">
       <div class="step reveal"><div class="n">1</div><b><span class="ar">ارفع ملفاتك</span><span class="en">Import your files</span></b><p><span class="ar">من المكتبة، مرة واحدة. بتتنسخ جوه التطبيق.</span><span class="en">From the library, once. They are copied inside the app.</span></p></div>
@@ -301,39 +279,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:30px}
     </div>
   </section>
 
-  <section id="honest">
-    <div class="sec-head">
-      <div>
-        <h2><span class="ar">وبصراحة</span><span class="en">Straight about it</span></h2>
-        <p class="sub"><span class="ar">StudyLock مش بيوعد بأكتر من اللي بيعمله.</span><span class="en">StudyLock promises nothing it does not do.</span></p>
-      </div>
-    </div>
-    <div class="limits">
-      <div class="card">
-        <h3><span style="color:var(--accent)">✓</span> <span class="ar">بيعمل</span><span class="en">What it does</span></h3>
-        <ul>
-          <li><span class="ar">بيخلي الجلسة قدامك على الشاشة، ويمنع إنه يتقفل وانت في نصها.</span><span class="en">Keeps the session on screen and cannot be closed mid-session.</span></li>
-          <li><span class="ar">بيسجّل وقت النهاية، فلو التطبيق اتقفل ورجع، الجلسة بترجع بنفس العدّاد.</span><span class="en">Stores the deadline, so closing and reopening resumes the same session.</span></li>
-          <li><span class="ar">بيفتح واتساب وتليجرام بس، ولو انت سامح بيهم.</span><span class="en">Opens WhatsApp and Telegram only, and only if you allowed them.</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3><span style="color:var(--danger)">✕</span> <span class="ar">مش بيعمل</span><span class="en">What it does not do</span></h3>
-        <ul>
-          <li><span class="ar">مش بيقفل باقي برامج الكمبيوتر، ومش بيغيّر أي إعداد في النظام.</span><span class="en">Does not close other programs, and changes no system setting.</span></li>
-          <li><span class="ar">مش بيغيّر أي إعداد في الويندوز أو الأندرويد.</span><span class="en">Does not change any Windows or Android setting.</span></li>
-          <li><span class="ar">النظام نفسه بيفضل مسيطر على الجهاز وزرايره.</span><span class="en">The system itself stays in charge of the device.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <section id="download">
     <div class="sec-head">
-      <div>
-        <h2><span class="ar">حمّل النسخة بتاعتك</span><span class="en">Get your version</span></h2>
-        <p class="sub"><span class="ar">نفس التطبيق ونفس المكتبة على الاتنين.</span><span class="en">The same app and the same library on both.</span></p>
-      </div>
+      <h2><span class="ar">حمّل النسخة بتاعتك</span><span class="en">Get your version</span></h2>
+      <p class="sub"><span class="ar">نفس التطبيق ونفس المكتبة على الاتنين.</span><span class="en">The same app and the same library on both.</span></p>
     </div>
     <div class="dlrow">
       <div class="dlbox">
@@ -342,11 +291,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:30px}
           <h3><span class="ar">أندرويد</span><span class="en">Android</span></h3>
         </div>
         <p><span class="ar">ملف APK واحد. نزّله واسمح بالتثبيت من خارج المتجر.</span><span class="en">One APK file. Download it and allow install from outside the store.</span></p>
-        <a class="dl primary" id="apkLink" href="https://github.com/r2apex/studylock/releases/download/v1.1.0/StudyLock-1.1.0-release.apk">
+        <a class="dl primary" href="https://github.com/r2apex/studylock/releases/download/v1.1.0/StudyLock-1.1.0-release.apk">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
           <span class="t"><b class="ar">تحميل APK</b><b class="en">Download APK</b><small>Android 5.0+ · 13.6 MB</small></span>
         </a>
-        <div class="meta"><span>v1.1.0</span><span>com.hazem.studylock</span><span>arm64 · x86_64</span></div>
+        <div class="meta"><span dir="ltr">v1.1.0</span><span dir="ltr">com.hazem.studylock</span><span dir="ltr">arm64 · x86_64</span></div>
       </div>
       <div class="dlbox">
         <div class="top">
@@ -354,26 +303,25 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;margin-top:30px}
           <h3><span class="ar">ويندوز</span><span class="en">Windows</span></h3>
         </div>
         <p><span class="ar">ملف مضغوط. فك الضغط و StudyLock.exe قدامك على طول، من غير ما تدور في فولدرات.</span><span class="en">One zip. Unpack it and StudyLock.exe is right there, not buried in folders.</span></p>
-        <a class="dl" id="winLink" href="https://github.com/r2apex/studylock/releases/download/v1.1.0/StudyLock-win-x64-1.1.0.zip">
+        <a class="dl" href="https://github.com/r2apex/studylock/releases/download/v1.1.0/StudyLock-win-x64-1.1.0.zip">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
           <span class="t"><b class="ar">تحميل ZIP</b><b class="en">Download ZIP</b><small>Windows 10/11 · x64</small></span>
         </a>
-        <div class="meta"><span>v1.1.0</span><span>117 MB</span><span>no installer</span></div>
+        <div class="meta"><span dir="ltr">v1.1.0</span><span dir="ltr">117 MB</span><span><span class="ar">من غير تنصيب</span><span class="en">no installer</span></span></div>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="frow">
-      <div>StudyLock · <span class="ar">مكان هادي للمذاكرة</span><span class="en">a calm place to study</span></div>
+      <div>StudyLock · <span class="ar">سيبك من كل حاجة، هتذاكر غصب عنك</span><span class="en">Forget everything else</span></div>
       <div class="r2">FROM R2</div>
-      <div>HAZEM · <a href="https://t.me/hazem_py" style="color:var(--accent)">@hazem_py</a></div>
+      <div>v1.1.0</div>
     </div>
   </footer>
 </div>
 
 <script>
-/* language */
 const html = document.documentElement;
 document.getElementById('langBtn').addEventListener('click', () => {
   const en = html.getAttribute('data-lang') !== 'en';
@@ -385,26 +333,11 @@ document.getElementById('langBtn').addEventListener('click', () => {
 });
 if (localStorage.getItem('sl-lang') === 'en') document.getElementById('langBtn').click();
 
-/* theme swatches, the same palettes the app ships */
-const THEMES = [
-  ['#f5f3ee','#37675a'],['#f7f5f1','#8a5a2b'],['#f3ece1','#a0682c'],['#f4ead8','#8a5a2b'],
-  ['#eef3f7','#256b8a'],['#f0f4ee','#4a7040'],['#f4f1f8','#6b549a'],['#f2f2f3','#4d5560'],
-  ['#eef6f2','#2f7d63'],['#f9f0f1','#a34a5a'],['#eef5fb','#2f6fbd'],['#f6f0ea','#a45c3a'],
-  ['#f2f4ec','#5c7040'],['#fdf1e8','#ab5730'],['#131519','#6fb6a0'],['#10151f','#5f9ee0'],
-  ['#000000','#58c9a3'],['#0f1512','#6fb98a'],['#17121c','#a98ad6'],['#17130f','#c08a5a'],
-  ['#14171b','#8fa6bf'],['#0d1620','#58a6c9'],['#14181f','#88c0d0'],['#16141d','#9d8ad6'],
-  ['#17181a','#b9c0c7'],['#1a1013','#cf7d8c'],['#000000','#ffd400'],['#ffffff','#0b4fd8']
-];
-const strip = document.getElementById('themeStrip');
-strip.innerHTML = THEMES.map(([bg, ac]) => `<div class="sw" style="background:${bg}"><i style="background:${ac}"></i><span style="background:${ac}"></span></div>`).join('');
-
-/* scroll reveal */
 const io = new IntersectionObserver((es) => {
   for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-/* hero buttons point at the download section, the real links live there */
 document.querySelectorAll('.cta .dl').forEach((a) => {
   a.addEventListener('click', (ev) => { ev.preventDefault(); document.getElementById('download').scrollIntoView({ behavior: 'smooth' }); });
 });

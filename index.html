@@ -24,13 +24,13 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{
   background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.65;
   -webkit-font-smoothing:antialiased; overflow-x:hidden;
 }
 body::before{
-  content:""; position:fixed; inset:-20% -10% auto -10%; height:120vh; z-index:0; pointer-events:none;
+  content:""; position:fixed; inset:0 0 auto 0; height:120vh; z-index:0; pointer-events:none;
   background:
     radial-gradient(38% 32% at 18% 6%, rgba(78,168,133,.30), transparent 70%),
     radial-gradient(34% 30% at 84% 2%, rgba(201,154,79,.24), transparent 70%),
@@ -55,10 +55,10 @@ html[data-lang="en"]{direction:ltr}
 /* nav */
 .nav{
   display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;
-  position:sticky;top:0;z-index:20;
+  position:relative;z-index:20;
 }
 .nav::before{
-  content:"";position:absolute;inset:-8px -20px;z-index:-1;border-radius:0 0 22px 22px;
+  content:"";position:absolute;inset:-8px 0;z-index:-1;border-radius:0 0 22px 22px;
   background:linear-gradient(to bottom,rgba(247,244,236,.92),rgba(247,244,236,.55) 70%,transparent);
   backdrop-filter:blur(14px) saturate(1.1);
 }
@@ -80,7 +80,26 @@ html[data-lang="en"]{direction:ltr}
 
 /* hero */
 .hero{padding:46px 0 26px;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;position:relative}
-@media (max-width:900px){.hero{grid-template-columns:1fr;gap:34px;padding-top:24px}}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:30px;padding:18px 0 10px}
+  .hero > div:first-child{max-width:100%}
+  .mock{order:2}
+  h1{font-size:clamp(1.85em,7.6vw,2.9em);line-height:1.12}
+  .lede{font-size:1em;max-width:100%}
+  .cta{flex-direction:column;align-items:stretch;gap:10px;margin-top:22px}
+  .cta .dl{width:100%;justify-content:center}
+  .watch{justify-content:center;width:100%}
+}
+@media (max-width:430px){
+  .wrap{width:calc(100% - 32px)}
+  .nav{padding:14px 0;gap:10px}
+  .brand{font-size:.98em;min-width:0}
+  .nav-r .ghost:first-child{display:none}
+  .ghost{padding:8px 13px;font-size:.8em}
+  h1{font-size:clamp(1.65em,7.2vw,2.2em)}
+  h1 .soft{font-size:.56em}
+  .phone{width:min(300px,92%)}
+}
 .eyebrow{
   display:inline-flex;align-items:center;gap:9px;font-size:.8em;font-weight:700;color:var(--accent);
   background:linear-gradient(120deg,rgba(78,168,133,.16),rgba(201,154,79,.14));
@@ -93,6 +112,13 @@ h1{
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .lede{color:var(--ink-2);font-size:1.06em;margin:20px 0 0;max-width:47ch}
+h1{text-wrap:balance}
+html[dir="rtl"] h1{letter-spacing:-.012em}
+h1 .soft{
+  display:block;font-size:.5em;font-weight:500;letter-spacing:-.01em;line-height:1.35;
+  margin-top:.42em;color:var(--ink-3);
+  -webkit-text-fill-color:var(--ink-3);background:none;
+}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .dl{
   display:inline-flex;align-items:center;gap:11px;border-radius:15px;padding:14px 20px;font-weight:700;
@@ -280,8 +306,8 @@ footer::before{
     <div>
       <div class="eyebrow"><span class="ar">تطبيق مذاكرة</span><span class="en">A study app</span></div>
       <h1>
-        <span class="ar">سيبك من كل حاجة،<br />هتذاكر غصب عنك.<span class="soft">جلسة، وملفاتك، وعدّاد. ومفيش حاجة تانية.</span></span>
-        <span class="en">Forget everything else.<br />You are studying, like it or not.<span class="soft">A session, your files, a timer. Nothing else.</span></span>
+        <span class="ar">سيبك من كل حاجة، هتذاكر غصب عنك.<span class="soft">جلسة، وملفاتك، وعدّاد. ومفيش حاجة تانية.</span></span>
+        <span class="en">Forget everything else. You are studying, like it or not.<span class="soft">A session, your files, a timer. Nothing else.</span></span>
       </h1>
       <p class="lede">
         <span class="ar">StudyLock بيفتح جلسة ويفضل قدامك، ويسيبك انت وملفاتك. مكتبة، أدوات على الملف، وسمات بتريّح عينك.</span>
